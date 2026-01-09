@@ -1,7 +1,9 @@
 const dotenv = @import("dotenv");
 const std = @import("std");
+const log = @import("log");
 
 const Config = struct {
+    logLevel: log.Level = log.Level.Debug,
     port: u16,
     dsn: []const u8,
 };

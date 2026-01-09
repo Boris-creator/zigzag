@@ -14,6 +14,10 @@
             .url = "git+https://github.com/karlseguin/pg.zig?ref=master#f8d4892387fbad2abdf775783e101e50a7114335",
             .hash = "pg-0.0.0-Wp_7gag6BgD_QAZrPhNNEGpnUZR_LEkKT40Ura3p-4yX",
         },
+        .logz = .{
+            .url = "git+https://github.com/karlseguin/log.zig#b4a0b6b38d8fad1b94649046a967a700df5ce576",
+            .hash = "logz-0.0.0-O9YWXraFAgBQxWV4eh_4wp9axpoLhrzTIpYws4oxMLYh",
+        },
     },
     .fingerprint = 0x15c93851015cc950, // Changing this has security and trust implications.
     .minimum_zig_version = "0.15.2",

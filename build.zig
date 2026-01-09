@@ -95,11 +95,16 @@ pub fn build(b: *std.Build) void {
         .target = target,
         .optimize = optimize,
     });
+    const log = b.dependency("logz", .{
+        .target = target,
+        .optimize = optimize,
+    });
 
     // the executable from your call to b.addExecutable(...)
     exe.root_module.addImport("httpz", httpz.module("httpz"));
     exe.root_module.addImport("dotenv", dotenv.module("dotenv"));
     exe.root_module.addImport("pg", pg.module("pg"));
+    exe.root_module.addImport("log", log.module("logz"));
 
     // This declares intent for the executable to be installed into the
     // install prefix when running `zig build` (i.e. when executing the default

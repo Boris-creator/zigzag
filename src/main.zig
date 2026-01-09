@@ -3,6 +3,9 @@ const httpz = @import("httpz");
 const router = @import("router.zig");
 const cfg = @import("config.zig");
 const db = @import("db.zig");
+const log = @import("log");
+const application = @import("app.zig");
+
 
 pub fn main() !void {
     var gpa = std.heap.GeneralPurposeAllocator(.{}){};
@@ -14,7 +17,12 @@ pub fn main() !void {
     try repo.init(config.dsn);
     defer repo.deinit();
 
-    var server = try httpz.Server(*db.Repository).init(allocator, .{ .port = config.port }, &repo);
+    var logs = try log.Pool.init(allocator, .{.level = config.logLevel});
+    defer logs.deinit();
+
+    const app = application.App{ .repo = &repo, .logger = logs };
+
+    var server = try httpz.Server(application.App).init(allocator, .{ .port = config.port }, app);
     defer {
         server.stop();
         server.deinit();
