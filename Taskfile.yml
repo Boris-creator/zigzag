@@ -1,0 +1,7 @@
+version: '3'
+
+tasks:
+  run:
+    desc: Compile and run the app
+    cmds:
+      - zig build run

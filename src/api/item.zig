@@ -30,6 +30,11 @@ const createRequest = struct {
 
         try jws.endObject();
     }
+
+    pub fn validate(self: *const createRequest) bool {
+        // TODO: use https://github.com/karlseguin/validate.zig
+        return self.name.len < 255 and self.name.len >= 3;
+    }
 };
 
 pub const handler = struct {
@@ -80,6 +85,11 @@ pub const handler = struct {
             res.setStatus(std.http.Status.bad_request);
             return;
         };
+
+        if (!item.validate()) {
+            res.setStatus(std.http.Status.bad_request);
+            return;
+        }
 
         const id = self.repo.createItem(item.name) catch |err| {
             self.logger.err().err(err).string("action", "create item").log();
